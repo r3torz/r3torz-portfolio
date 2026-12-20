@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f7f2">
+  <title>R3TORZ — Video Editor & Motion Designer</title>
+  <meta name="description" content="R3TORZ — відеомонтаж, motion design, рекламні креативи, Reels, TikTok та Shorts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Handjet:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#f9f8f3;
+      --ink:#171713;
+      --muted:#66655f;
+      --yellow:#f9d34f;
+      --blue:#3158e8;
+      --pink:#ff6d9b;
+      --green:#3cbb83;
+      --line:#dddcd4;
+      --soft-shadow:0 12px 42px rgba(14,14,14,.12);
+      --sf:'SF Pro Display','SF Pro Text',-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',Arial,sans-serif;
+      --hand:'Caveat','Segoe Print','Bradley Hand','Comic Sans MS',cursive;
+      --game:'Handjet','Courier New',monospace;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:80px}
+    body{
+      margin:0;
+      font-family:var(--sf);
+      color:var(--ink);
+      background-color:#8d8f8c;
+      background-image:linear-gradient(#ffffff42 1px,transparent 1px),linear-gradient(90deg,#ffffff42 1px,transparent 1px);
+      background-size:32px 32px;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;color:inherit;cursor:pointer}
+    button,input{outline:none}
+    button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+    ::selection{background:var(--pink);color:var(--ink)}
+
+    .paper{
+      max-width:1320px;
+      width:calc(100% - 48px);
+      margin:24px auto;
+      background:repeating-linear-gradient(0deg,transparent 0 25px,#d7d7d05e 25px 26px),var(--paper);
+      overflow:hidden;
+      box-shadow:0 12px 55px rgba(25,25,25,.16);
+    }
+
+    .nav{
+      height:64px;
+      position:sticky;
+      top:0;
+      z-index:30;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      background:rgba(249,248,244,.96);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid #d5d4cd;
+      padding:0 24px;
+    }
+    .nav-left,.nav-right,.links{display:flex;align-items:center;gap:8px}
+    .logo{font-size:24px;font-weight:900;letter-spacing:-2px;line-height:1;display:flex;align-items:center;gap:7px}
+    .logo i{font-style:normal;color:var(--pink)}
+    .nav-link,.nav-cta{
+      padding:11px 13px;
+      font-size:10px;
+      font-weight:800;
+      letter-spacing:1.55px;
+      white-space:nowrap;
+    }
+    .nav-link.active{background:var(--yellow)}
+    .nav-link:hover{background:#ebeae3}
+    .nav-cta{border:1px solid var(--ink)}
+    .nav-cta:hover{background:var(--ink);color:#fff}
+    .circle-link{
+      width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;border:1px solid rgba(25,25,25,.12)
+    }
+    .yellow{background:var(--yellow)} .pink{background:var(--pink)} .green{background:var(--green)} .blue{background:var(--blue);color:#fff}
+    .menu-toggle{display:none;border:0;background:none;font-size:24px}
+
+    .hero{
+      min-height:760px;
+      display:grid;
+      grid-template-columns:minmax(270px,340px) minmax(0,1fr) minmax(220px,300px);
+      align-items:center;
+      gap:22px;
+      padding:56px 5.4% 84px;
+      position:relative;
+    }
+    .hero-col{position:relative}
+    .hero-left{align-self:stretch;display:flex;align-items:flex-end}
+    .hero-main{text-align:center;padding:26px 0}
+    .eyebrow{font:700 24px/1 var(--hand);transform:rotate(-3deg);display:inline-block;margin:0 0 18px}
+    .eyebrow:after{content:'';display:block;width:54px;height:6px;border-top:1.5px solid var(--ink);border-radius:50%;margin:4px auto 0}
+    .tiny-note{font:800 10px/1 var(--sf);letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+    .hero-title-wrap{position:relative;display:inline-block}
+    .hero-title{
+      position:relative;
+      margin:0;
+      display:inline-block;
+      line-height:.84;
+      font-size:clamp(90px,14vw,196px);
+      font-weight:950;
+      letter-spacing:-.065em;
+      padding:18px 30px 22px 16px;
+      isolation:isolate;
+    }
+    .hero-title::before{content:'';position:absolute;inset:-6px -8px;border:2px solid #ef8c63;transform:rotate(-2deg);border-radius:4% 2% 3% 2%;z-index:-1}
+    .stick,.scribble,
+    .floating-pill{
+      position:absolute;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:1px 3px 8px rgba(0,0,0,.08);
+      white-space:nowrap;
+    }
+    .stick{
+      padding:8px 13px;font-size:10px;font-weight:800;letter-spacing:1.4px;border-radius:14px;text-transform:uppercase;
+    }
+    .stick-one{left:-42px;top:-30px;transform:rotate(-7deg);background:#bce7d2}
+    .stick-two{right:-36px;top:-31px;transform:rotate(5deg);background:#f8e29b}
+    .scribble{
+      font:700 20px/1 var(--hand);
+      letter-spacing:0;
+      padding:7px 14px;
+    }
+    .scribble-left{left:-76px;bottom:-30px;transform:rotate(-5deg);background:var(--yellow)}
+    .scribble-right{right:-78px;bottom:-30px;transform:rotate(6deg);background:#b4e3d2}
+    .scribble-left::after,.scribble-right::before{content:'↗';position:absolute;font:28px var(--hand);right:-26px;top:-18px}
+    .scribble-right::before{content:'↖';left:-26px;right:auto;top:-18px}
+    .available{display:flex;align-items:center;justify-content:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:2px;margin:26px 0 28px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(49,88,232,.16);animation:pulse 2s infinite}
+    @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(49,88,232,0)}}
+    .hero h2{
+      margin:0 auto 12px;
+      max-width:850px;
+      font-size:clamp(32px,4.6vw,61px);
+      font-weight:760;
+      letter-spacing:-.065em;
+      line-height:1.02;
+    }
+    .hero h2 em{font-style:normal;background:linear-gradient(transparent 64%,var(--yellow) 64% 92%,transparent 92%)}
+    .hero-desc{
+      max-width:680px;
+      margin:0 auto 28px;
+      color:var(--muted);
+      font-family:var(--game);
+      font-size:27px;
+      line-height:1.05;
+      letter-spacing:.02em;
+    }
+    .actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 16px 10px 10px;
+      background:var(--ink);color:#fff;border:1px solid var(--ink);font-size:10px;font-weight:800;letter-spacing:1.6px;
+      transition:transform .18s, box-shadow .18s;
+    }
+    .btn:hover{transform:translateY(-3px);box-shadow:4px 5px 0 var(--pink)}
+    .btn.secondary{background:transparent;color:var(--ink);padding-left:16px}
+    .btn.secondary:hover{box-shadow:4px 5px 0 var(--yellow)}
+    .square{width:29px;height:29px;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:13px}
+
+    .portrait-card{
+      position:relative;background:#fff;padding:12px 12px 10px;box-shadow:0 14px 32px rgba(12,12,12,.16);transform:rotate(-5deg);max-width:310px
+    }
+    .portrait-card::before,.portrait-card::after,
+    .mini-shot::before,.mini-shot::after,
+    .video-card::before,.video-card::after{
+      content:'';position:absolute;z-index:2;width:54px;height:16px;top:-5px;background:rgba(233,224,178,.77)
+    }
+    .portrait-card::before,.mini-shot::before,.video-card::before{left:-14px;transform:rotate(-34deg)}
+    .portrait-card::after,.mini-shot::after,.video-card::after{right:-14px;transform:rotate(34deg);background:rgba(197,211,240,.82)}
+    .portrait-media{aspect-ratio:4/5.45;overflow:hidden;background:#111}
+    .portrait-media img{width:100%;height:100%;object-fit:cover}
+    .portrait-card figcaption{padding-top:10px;font:700 18px var(--hand)}
+    .portrait-float{
+      position:absolute;right:-8px;bottom:68px;background:#fff;padding:6px 11px;border:1px solid var(--ink);transform:rotate(3deg);font-family:var(--game);font-size:28px;line-height:.9
+    }
+
+    .mini-shot{
+      position:absolute;right:0;top:18px;background:#fff;padding:10px 10px 8px;box-shadow:var(--soft-shadow);transform:rotate(5deg);width:min(260px,100%)
+    }
+    .mini-shot .media{aspect-ratio:4/5;overflow:hidden;background:#111}
+    .mini-shot img{width:100%;height:100%;object-fit:cover}
+    .mini-shot figcaption{padding-top:8px;font:700 16px var(--hand)}
+    .floating-pill{padding:9px 12px;border-radius:14px;font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+    .pill-edit{left:8px;bottom:40px;background:var(--blue);color:#fff;transform:rotate(-4deg)}
+    .pill-motion{right:16px;bottom:-14px;background:var(--green);transform:rotate(5deg)}
+    .hero-note{position:absolute;right:6.2%;bottom:26px;font:700 24px var(--hand);transform:rotate(-4deg)}
+    .curve{height:23px;border-top:1px solid #b9b8ae;border-radius:50% 50% 0 0 / 95% 95% 0 0;margin:0 -4%}
+
+    .section{padding:70px 5.6% 86px;position:relative}
+    .section-label{font:700 22px var(--hand);transform:rotate(-5deg);display:inline-block;margin-bottom:22px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:28px}
+    .section-head h2,.services h2,.contact h2{font-size:clamp(46px,7vw,94px);line-height:.92;letter-spacing:-.075em;margin:0;font-weight:860}
+    .section-head p{font-family:var(--game);font-size:30px;line-height:.92;margin:10px 0 0;color:var(--muted)}
+
+    .about-grid{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;text-align:center;max-width:900px;margin:0 auto}
+    .about-copy h2{
+      display:inline-block;margin:0 0 22px;padding:5px 14px;border:1px solid var(--ink);transform:rotate(-2deg);font-size:26px;font-weight:750;letter-spacing:-.8px
+    }
+    .about-copy p{
+      margin:0 auto 24px;max-width:700px;font-family:var(--game);font-size:38px;line-height:.95;letter-spacing:.02em
+    }
+    .about-copy p strong{background:linear-gradient(transparent 66%,var(--pink) 66% 91%,transparent 91%)}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+    .chip{padding:9px 16px;font-size:14px;font-weight:800;clip-path:polygon(2% 0,98% 0,100% 12%,98% 26%,100% 40%,98% 55%,100% 70%,98% 85%,100% 100%,2% 100%,0 86%,2% 70%,0 55%,2% 40%,0 25%)}
+
+    .carousel-stack{display:flex;flex-direction:column;gap:28px}
+    .client-row{
+      position:relative;
+      background:rgba(255,255,255,.42);
+      border:1px solid rgba(23,23,19,.08);
+      padding:18px 18px 20px;
+      box-shadow:0 8px 26px rgba(20,20,20,.06);
+    }
+    .row-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:16px}
+    .row-top-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .row-label{
+      padding:8px 12px;border-radius:15px;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;box-shadow:1px 3px 8px rgba(0,0,0,.08)
+    }
+    .row-title-wrap h3{margin:0;font-size:32px;letter-spacing:-.05em;line-height:.95}
+    .row-title-wrap p{margin:6px 0 0;font-family:var(--game);font-size:26px;line-height:.92;color:var(--muted)}
+    .row-actions{display:flex;gap:8px}
+    .arrow{
+      width:44px;height:44px;border:1px solid var(--ink);background:#fff;display:grid;place-items:center;font-size:18px;transition:.18s
+    }
+    .arrow:hover{transform:translateY(-2px);box-shadow:3px 4px 0 var(--ink)}
+    .carousel{
+      display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 4px 10px;scrollbar-width:none
+    }
+    .carousel::-webkit-scrollbar{display:none}
+    .video-card{
+      min-width:min(32%,360px);
+      flex:0 0 min(32%,360px);
+      border:0;
+      padding:10px;
+      background:#fff;
+      text-align:left;
+      position:relative;
+      box-shadow:var(--soft-shadow);
+      scroll-snap-align:start;
+      transition:transform .18s, box-shadow .18s;
+    }
+    .video-card:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 18px 35px rgba(14,14,14,.16)}
+    .video-thumb{aspect-ratio:16/9;position:relative;overflow:hidden;background:#111}
+    .video-thumb img{width:100%;height:100%;object-fit:cover}
+    .video-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.42) 100%)}
+    .play-stamp{
+      position:absolute;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid rgba(0,0,0,.08);font-size:16px;box-shadow:0 8px 18px rgba(0,0,0,.14)
+    }
+    .video-info{padding:12px 4px 2px}
+    .video-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--muted)}
+    .video-title{margin:0 0 8px;font-size:28px;letter-spacing:-.045em;line-height:.96}
+    .video-sub{margin:0;color:var(--muted);font-family:var(--game);font-size:25px;line-height:.88}
+
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+    .service{border:1px solid rgba(23,23,19,.1);background:rgba(255,255,255,.45);padding:26px 24px 24px;box-shadow:0 8px 20px rgba(12,12,12,.05)}
+    .service .number{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--muted)}
+    .service .icon{font-size:44px;line-height:1;margin:18px 0 10px}
+    .service h3{margin:0 0 8px;font-size:28px;letter-spacing:-.05em}
+    .service p{margin:0;font-family:var(--game);font-size:28px;line-height:.95;color:var(--muted)}
+    .process{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px;padding:14px 0 0;border-top:1px solid rgba(23,23,19,.14);font-size:11px;font-weight:800;letter-spacing:1.4px}
+    .process strong{margin-right:10px}
+
+    .contact p{max-width:660px;font-family:var(--game);font-size:34px;line-height:.93;color:var(--muted);margin:12px 0 24px}
+    .contact h2 span{display:block}
+    .contact-sticker{position:absolute;right:5.5%;top:54%;transform:rotate(9deg);width:130px;height:130px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;text-align:center;font-size:18px;font-weight:900;line-height:1.05;border:2px solid var(--ink);box-shadow:3px 4px 0 var(--ink)}
+    .footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:18px 5.6% 28px;border-top:1px solid rgba(23,23,19,.09);font-size:11px;font-weight:800;letter-spacing:1.3px}
+    .footer a{text-decoration:underline}
+
+    .modal{border:0;padding:0;background:transparent}
+    .modal::backdrop{background:rgba(13,13,13,.62);backdrop-filter:blur(4px)}
+    .modal-content{
+      width:min(980px,calc(100vw - 24px));background:var(--paper);padding:20px 20px 18px;border:1px solid rgba(0,0,0,.1);box-shadow:0 18px 50px rgba(0,0,0,.24)
+    }
+    .modal-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:10px}
+    .modal-top h2{margin:0;font-size:34px;letter-spacing:-.05em}
+    .close{width:42px;height:42px;border:1px solid var(--ink);background:#fff;font-size:28px;line-height:1}
+    #modalDesc{margin:0 0 12px;font-family:var(--game);font-size:28px;line-height:.9;color:var(--muted)}
+    .video-area{background:#111;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
+    .video-area video{width:100%;height:100%;display:block;background:#000}
+    .empty{color:#fff;padding:20px;text-align:center;font-family:var(--game);font-size:36px;line-height:.95}
+    .modal .actions{justify-content:flex-start;margin-top:14px}
+    .upload{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:1px dashed rgba(23,23,19,.45);font-size:11px;font-weight:800;letter-spacing:1.5px;cursor:pointer}
+    .upload input{display:none}
+    .modal small{display:block;color:var(--muted);margin-top:10px}
+    .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 14px;font-size:11px;font-weight:800;letter-spacing:1.3px;z-index:50;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+
+    .wait{opacity:0;transform:translateY(22px)}
+    .visible{opacity:1;transform:none;transition:opacity .6s ease, transform .6s ease}
+
+    @media (max-width:1100px){
+      .hero{grid-template-columns:1fr;gap:18px;text-align:center}
+      .hero-left,.hero-right{display:flex;justify-content:center;align-items:center}
+      .mini-shot{position:relative;top:auto;right:auto;width:min(280px,100%)}
+      .pill-edit{left:22px;bottom:12px}
+      .pill-motion{right:22px;bottom:0}
+      .portrait-card{transform:rotate(-4deg)}
+      .about-grid{grid-template-columns:1fr;gap:20px}
+      .services-grid{grid-template-columns:1fr}
+      .contact-sticker{position:relative;right:auto;top:auto;margin:26px auto 0}
+      .video-card{min-width:calc(50% - 8px);flex-basis:calc(50% - 8px)}
+    }
+    @media (max-width:840px){
+      .paper{width:calc(100% - 24px);margin:12px auto}
+      .nav{padding:0 14px}
+      .menu-toggle{display:block}
+      .links{position:absolute;left:0;right:0;top:64px;background:rgba(249,248,244,.99);border-bottom:1px solid #d5d4cd;padding:12px 14px 14px;display:none;flex-direction:column;align-items:flex-start}
+      .links.open{display:flex}
+      .nav-link,.nav-cta{width:100%}
+      .nav-right .circle-link{display:none}
+      .hero{padding:44px 18px 76px}
+      .hero h2{max-width:620px}
+      .hero-desc{font-size:23px}
+      .stick-one{left:-8px;top:-46px}
+      .stick-two{right:-10px;top:-42px}
+      .scribble-left,.scribble-right{position:relative;left:auto;right:auto;bottom:auto;margin-top:12px;display:inline-flex}
+      .scribble-left::after,.scribble-right::before{display:none}
+      .hero-note{position:relative;right:auto;bottom:auto;text-align:center;margin-top:18px}
+      .row-top{flex-direction:column;align-items:flex-start}
+      .row-actions{align-self:flex-end}
+      .video-card{min-width:82%;flex-basis:82%}
+      .contact p,.about-copy p{font-size:30px}
+    }
+    @media (max-width:560px){
+      .section{padding:58px 18px 72px}
+      .logo{font-size:22px}
+      .hero-title{font-size:clamp(72px,20vw,118px);padding:16px 20px 18px 12px}
+      .hero h2{font-size:clamp(29px,10vw,40px)}
+      .hero-desc{font-size:20px}
+      .about-copy p,.contact p{font-size:27px}
+      .row-title-wrap h3{font-size:28px}
+      .row-title-wrap p,.video-sub,.service p,#modalDesc{font-size:22px}
+      .video-title{font-size:24px}
+      .chip{font-size:12px;padding:8px 14px}
+      .footer{font-size:10px}
+    }
+  
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,2.7fr) minmax(0,1fr);gap:18px}
+.hero-title{font-size:clamp(72px,10vw,150px)}.hero-main{min-width:0}.hero-left .portrait-card{margin:0;width:100%}.hero-right{height:100%;display:flex;align-items:center}.mini-shot{position:relative;right:auto;top:auto;margin:0;width:100%}.hero h2{margin-bottom:26px}
+.modal-content{width:min(720px,calc(100vw - 24px));max-height:94vh;overflow:auto}.video-area{aspect-ratio:auto;height:min(68vh,680px)}.video-area video{object-fit:contain}.video-card{flex:0 0 39%;min-width:39%}.play-stamp{z-index:1}
+@media(max-width:1100px){.hero{grid-template-columns:1fr}.hero-left .portrait-card,.mini-shot{width:min(260px,100%)}.hero-right{justify-content:center}.hero-title{font-size:clamp(76px,15vw,150px)}.video-card{flex-basis:46%;min-width:46%}}
+@media(max-width:840px){.video-card{flex-basis:82%;min-width:82%}}@media(max-width:560px){.hero-title{font-size:clamp(55px,15vw,100px)}.video-area{height:62vh}}
+
+/* 9:16 portrait portfolio — all three works fit in every row. */
+.carousel-stack{gap:34px}
+.carousel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px);max-width:900px;margin:0 auto;overflow:visible;padding:8px 6px 12px;scroll-snap-type:none}
+.row-actions{display:none}
+.video-card{display:block;width:100%;min-width:0;max-width:none;flex:none;padding:8px;align-self:stretch;overflow:visible}
+.video-thumb{aspect-ratio:9/16;width:100%;background:#111}
+.video-thumb img{width:100%;height:100%;object-fit:contain;object-position:center}
+.video-thumb::after{background:linear-gradient(180deg,transparent 80%,rgba(0,0,0,.22) 100%);pointer-events:none}
+.video-info{padding:12px 3px 5px;overflow-wrap:anywhere}
+.video-title{font-size:clamp(15px,2.3vw,27px);line-height:1.08}
+.video-sub{font-size:clamp(16px,2.1vw,24px);line-height:1.05}
+.video-meta{font-size:clamp(8px,.9vw,10px);gap:4px;letter-spacing:.8px;flex-wrap:wrap}
+@media(max-width:840px){.client-row{padding:14px 12px}.carousel{gap:12px;padding:6px 2px 8px}.video-card{padding:6px}.video-card::before,.video-card::after{width:34px;height:11px;left:-7px}.video-card::after{left:auto;right:-7px}.play-stamp{width:36px;height:36px;right:7px;bottom:7px;font-size:13px}}
+@media(max-width:560px){.carousel-stack{gap:23px}.client-row{padding:10px 7px}.carousel{gap:6px;padding:5px 0 4px}.video-card{padding:3px}.video-card::before,.video-card::after{width:19px;height:7px;left:-3px;top:-2px}.video-card::after{left:auto;right:-3px}.video-info{padding:7px 1px 2px}.video-title{font-size:clamp(10px,2.8vw,15px);margin:0 0 4px}.video-meta{font-size:7px;letter-spacing:0;margin-bottom:4px}.video-sub{display:none}.play-stamp{width:25px;height:25px;right:4px;bottom:4px;font-size:10px}.video-card:hover{transform:none}.row-top-left{gap:8px}}
+
+
+/* Portrait playback: lock the frame and keep the complete source visible. */
+.modal{max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);overflow:auto;margin:auto}
+.modal-content{width:min(460px,calc(100vw - 24px));max-height:none;overflow:visible;padding:16px 18px}
+.modal-top{margin-bottom:8px}.modal-top h2{font-size:clamp(23px,4vw,30px)}
+#modalDesc{font-size:23px;line-height:1.05;margin-bottom:10px}
+.video-area{position:relative;display:block;box-sizing:border-box;width:min(100%,390px);width:min(100%,390px,max(110px,calc((100dvh - 210px) * .5625)));height:auto;min-height:0;aspect-ratio:9 / 16;margin:0 auto;overflow:hidden;background:#111}
+.video-area video{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;background:#111}
+.video-area .empty{position:absolute;inset:0;display:grid;place-items:center;font-size:22px}
+.modal .actions{justify-content:center;margin-top:12px}
+@media(max-width:560px){.modal-content{padding:12px}.modal-top h2{font-size:23px}#modalDesc{font-size:20px}.video-area{height:auto;aspect-ratio:9 / 16}}
+
+</style>
+<link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="christmas.css"><link rel="stylesheet" href="frost.css"></head>
+<body>
+  <main class="paper">
+    <header class="nav">
+      <div class="nav-left">
+        <a class="logo" href="#home">R3<i>TORZ</i></a>
+        <nav class="links" aria-label="Основна навігація">
+          <a class="nav-link active" href="#home">HOME</a><a class="nav-link" href="#prices">PRICES −25%</a>
+          <a class="nav-link" href="#about">ABOUT</a>
+          <a class="nav-link" href="#work">CASE STUDY</a>
+          <a class="nav-link" href="#services">SERVICES</a>
+        </nav>
+      </div>
+      <div class="nav-right"><button class="motion"><b>Ⅱ</b><span>MOTION</span></button>
+        <a class="circle-link yellow" href="https://t.me/r3torz_portfolio" target="_blank" rel="noopener" aria-label="Портфоліо">✦</a>
+        <a class="circle-link pink" href="https://t.me/r3torz" target="_blank" rel="noopener" aria-label="Telegram">✉</a>
+        <a class="circle-link green" href="#work" aria-label="Роботи">▶</a>
+        <a class="nav-cta" href="#contact">CONTACT</a>
+        <button class="menu-toggle" aria-expanded="false" aria-label="Відкрити меню">☰</button>
+      </div>
+    </header>
+
+    <section class="hero" id="home"><svg aria-hidden="true" class="garland" viewBox="0 0 1000 50" preserveAspectRatio="none"><path d="M0 0q125 50 250 0q125 50 250 0q125 50 250 0q125 50 250 0" fill="none" stroke="#195548" stroke-width="2"/><path d="M12.5 4.75v7" stroke="#164433" stroke-width="3"/><circle cx="12.5" cy="14.75" r="5" style="animation-delay:-0.0s" fill="#992034"/><path d="M37.5 12.75v7" stroke="#164433" stroke-width="3"/><circle cx="37.5" cy="22.75" r="5" style="animation-delay:-0.7s" fill="#efbc5b"/><path d="M62.5 18.75v7" stroke="#164433" stroke-width="3"/><circle cx="62.5" cy="28.75" r="5" style="animation-delay:-1.4s" fill="#2d9074"/><path d="M87.5 22.75v7" stroke="#164433" stroke-width="3"/><circle cx="87.5" cy="32.75" r="5" style="animation-delay:-2.0999999999999996s" fill="#efbc5b"/><path d="M112.5 24.750000000000004v7" stroke="#164433" stroke-width="3"/><circle cx="112.5" cy="34.75" r="5" style="animation-delay:-2.8s" fill="#992034"/><path d="M137.5 24.75v7" stroke="#164433" stroke-width="3"/><circle cx="137.5" cy="34.75" r="5" style="animation-delay:-3.5s" fill="#efbc5b"/><path d="M162.5 22.75v7" stroke="#164433" stroke-width="3"/><circle cx="162.5" cy="32.75" r="5" style="animation-delay:-4.199999999999999s" fill="#2d9074"/><path d="M187.5 18.75v7" stroke="#164433" stroke-width="3"/><circle cx="187.5" cy="28.75" r="5" style="animation-delay:-0.0s" fill="#efbc5b"/><path d="M212.5 12.750000000000002v7" stroke="#164433" stroke-width="3"/><circle cx="212.5" cy="22.75" r="5" style="animation-delay:-0.7s" fill="#992034"/><path d="M237.5 4.750000000000004v7" stroke="#164433" stroke-width="3"/><circle cx="237.5" cy="14.750000000000004" r="5" style="animation-delay:-1.4s" fill="#efbc5b"/><path d="M262.5 4.75v7" stroke="#164433" stroke-width="3"/><circle cx="262.5" cy="14.75" r="5" style="animation-delay:-2.0999999999999996s" fill="#2d9074"/><path d="M287.5 12.75v7" stroke="#164433" stroke-width="3"/><circle cx="287.5" cy="22.75" r="5" style="animation-delay:-2.8s" fill="#efbc5b"/><path d="M312.5 18.75v7" stroke="#164433" stroke-width="3"/><circle cx="312.5" cy="28.75" r="5" style="animation-delay:-3.5s" fill="#992034"/><path d="M337.5 22.75v7" stroke="#164433" stroke-width="3"/><circle cx="337.5" cy="32.75" r="5" style="animation-delay:-4.199999999999999s" fill="#efbc5b"/><path d="M362.5 24.750000000000004v7" stroke="#164433" stroke-width="3"/><circle cx="362.5" cy="34.75" r="5" style="animation-delay:-0.0s" fill="#2d9074"/><path d="M387.5 24.75v7" stroke="#164433" stroke-width="3"/><circle cx="387.5" cy="34.75" r="5" style="animation-delay:-0.7s" fill="#efbc5b"/><path d="M412.5 22.75v7" stroke="#164433" stroke-width="3"/><circle cx="412.5" cy="32.75" r="5" style="animation-delay:-1.4s" fill="#992034"/><path d="M437.5 18.75v7" stroke="#164433" stroke-width="3"/><circle cx="437.5" cy="28.75" r="5" style="animation-delay:-2.0999999999999996s" fill="#efbc5b"/><path d="M462.5 12.750000000000002v7" stroke="#164433" stroke-width="3"/><circle cx="462.5" cy="22.75" r="5" style="animation-delay:-2.8s" fill="#2d9074"/><path d="M487.5 4.750000000000004v7" stroke="#164433" stroke-width="3"/><circle cx="487.5" cy="14.750000000000004" r="5" style="animation-delay:-3.5s" fill="#efbc5b"/><path d="M512.5 4.75v7" stroke="#164433" stroke-width="3"/><circle cx="512.5" cy="14.75" r="5" style="animation-delay:-4.199999999999999s" fill="#992034"/><path d="M537.5 12.75v7" stroke="#164433" stroke-width="3"/><circle cx="537.5" cy="22.75" r="5" style="animation-delay:-0.0s" fill="#efbc5b"/><path d="M562.5 18.75v7" stroke="#164433" stroke-width="3"/><circle cx="562.5" cy="28.75" r="5" style="animation-delay:-0.7s" fill="#2d9074"/><path d="M587.5 22.75v7" stroke="#164433" stroke-width="3"/><circle cx="587.5" cy="32.75" r="5" style="animation-delay:-1.4s" fill="#efbc5b"/><path d="M612.5 24.750000000000004v7" stroke="#164433" stroke-width="3"/><circle cx="612.5" cy="34.75" r="5" style="animation-delay:-2.0999999999999996s" fill="#992034"/><path d="M637.5 24.75v7" stroke="#164433" stroke-width="3"/><circle cx="637.5" cy="34.75" r="5" style="animation-delay:-2.8s" fill="#efbc5b"/><path d="M662.5 22.75v7" stroke="#164433" stroke-width="3"/><circle cx="662.5" cy="32.75" r="5" style="animation-delay:-3.5s" fill="#2d9074"/><path d="M687.5 18.75v7" stroke="#164433" stroke-width="3"/><circle cx="687.5" cy="28.75" r="5" style="animation-delay:-4.199999999999999s" fill="#efbc5b"/><path d="M712.5 12.750000000000002v7" stroke="#164433" stroke-width="3"/><circle cx="712.5" cy="22.75" r="5" style="animation-delay:-0.0s" fill="#992034"/><path d="M737.5 4.750000000000004v7" stroke="#164433" stroke-width="3"/><circle cx="737.5" cy="14.750000000000004" r="5" style="animation-delay:-0.7s" fill="#efbc5b"/><path d="M762.5 4.75v7" stroke="#164433" stroke-width="3"/><circle cx="762.5" cy="14.75" r="5" style="animation-delay:-1.4s" fill="#2d9074"/><path d="M787.5 12.75v7" stroke="#164433" stroke-width="3"/><circle cx="787.5" cy="22.75" r="5" style="animation-delay:-2.0999999999999996s" fill="#efbc5b"/><path d="M812.5 18.75v7" stroke="#164433" stroke-width="3"/><circle cx="812.5" cy="28.75" r="5" style="animation-delay:-2.8s" fill="#992034"/><path d="M837.5 22.75v7" stroke="#164433" stroke-width="3"/><circle cx="837.5" cy="32.75" r="5" style="animation-delay:-3.5s" fill="#efbc5b"/><path d="M862.5 24.750000000000004v7" stroke="#164433" stroke-width="3"/><circle cx="862.5" cy="34.75" r="5" style="animation-delay:-4.199999999999999s" fill="#2d9074"/><path d="M887.5 24.75v7" stroke="#164433" stroke-width="3"/><circle cx="887.5" cy="34.75" r="5" style="animation-delay:-0.0s" fill="#efbc5b"/><path d="M912.5 22.75v7" stroke="#164433" stroke-width="3"/><circle cx="912.5" cy="32.75" r="5" style="animation-delay:-0.7s" fill="#992034"/><path d="M937.5 18.75v7" stroke="#164433" stroke-width="3"/><circle cx="937.5" cy="28.75" r="5" style="animation-delay:-1.4s" fill="#efbc5b"/><path d="M962.5 12.750000000000002v7" stroke="#164433" stroke-width="3"/><circle cx="962.5" cy="22.75" r="5" style="animation-delay:-2.0999999999999996s" fill="#2d9074"/><path d="M987.5 4.750000000000004v7" stroke="#164433" stroke-width="3"/><circle cx="987.5" cy="14.750000000000004" r="5" style="animation-delay:-2.8s" fill="#efbc5b"/></svg><div class="floats" aria-hidden="true">
+<svg viewBox="0 0 210 108" style="--x:6%;--y:10%;--w:18%;--s:7s" stroke="#171713" stroke-width="2" stroke-linejoin="round" fill="none">
+<path class="flight" d="M4 92C92 94 98 20 59 39S96 114 150 44"/>
+<path fill="#fff" d="M121 32L201 6 167 76 153 47Z"/><path fill="#3158e8" d="M153 47L201 6 157 39 142 61Z"/><path fill="#9bb9ff" d="M142 61L151 37 201 6 153 47Z"/></svg>
+<svg viewBox="0 0 100 100" style="--x:83%;--y:10%;--w:7%;--s:4.8s" stroke="#171713" stroke-width="3" stroke-linejoin="round">
+<path fill="#f9d34f" d="M50 3L60 19 80 11 79 33 98 40 83 54 94 74 71 74 66 95 49 82 31 96 27 74 5 75 16 54 2 40 22 33 20 11 41 19Z"/><path d="M40 35v12m17-12v12M31 53Q48 81 69 51" fill="none" stroke-linecap="round" stroke-width="5"/></svg>
+<svg viewBox="0 0 120 92" style="--x:74%;--y:78%;--w:8%;--d:-4s" stroke="#171713" stroke-width="3" stroke-linejoin="round">
+<rect x="6" y="8" width="105" height="73" rx="7" fill="#ff79a3"/><rect x="15" y="18" width="86" height="39" rx="6" fill="#fff9df"/><path fill="#171713" d="M24 28H92V47H24Z"/><g fill="white"><circle cx="34" cy="37" r="9"/><circle cx="81" cy="37" r="9"/></g><path d="M25 81L31 65H87L93 81Z" fill="#ffbcd4"/></svg>
+</div>
+
+      <div class="hero-col hero-left reveal">
+        <figure class="portrait-card">
+          <div class="portrait-media"><img src="profile-main.jpg" alt="Портрет R3TORZ біля собору"></div>
+          <figcaption>shot in Prague · editor mode on</figcaption>
+          <div class="portrait-float">R3<br>EDITS</div>
+        </figure>
+      </div>
+
+      <div class="hero-col hero-main reveal">
+        <div class="eyebrow">Christmas edition</div>
+        <div class="tiny-note">MY NAME IS</div>
+        <div class="hero-title-wrap">
+          <span class="stick stick-one">video editor</span>
+          <span class="stick stick-two">motion designer</span>
+          <h1 class="hero-title">R3TORZ</h1>
+          <span class="scribble scribble-left">clean cuts</span>
+          <span class="scribble scribble-right">good rhythm</span>
+        </div>
+        <div class="available"><span class="dot"></span> OPEN FOR HOLIDAY PROJECTS</div>
+        <h2>Video Editor<span style="color:var(--blue)">.</span></h2>
+        <div class="actions">
+          <a class="btn" href="#work"><span class="square">▶</span> VIEW MY WORK</a>
+          <a class="btn secondary" href="https://t.me/r3torz" target="_blank" rel="noopener">MESSAGE IN TELEGRAM</a>
+        </div>
+      </div>
+
+      <div class="hero-col hero-right reveal">
+        <figure class="mini-shot">
+          <div class="media"><img src="profile-museum.jpg" alt="R3TORZ у галереї"></div>
+          <figcaption>reference hunter / visual mood finder</figcaption>
+        </figure>
+        <span class="floating-pill pill-edit">reels · ads · shorts</span>
+        <span class="floating-pill pill-motion">after effects ✳</span>
+      </div>
+      <div class="hero-note"><a href="#prices">Різдвяна акція −25% ↓</a></div>
+    </section>
+
+    <section id="prices"><div class="stage"><div class="bill"><small>R3TORZ · CHRISTMAS</small><h2>Різдвяна акція</h2><strong>−25%</strong><a href="#rates">на відеомонтаж ↓</a></div></div><div class="deals" id="rates"><h2>Вартість монтажу</h2><div class="tickets"><article class="ticket"><h3>Базовий</h3><div class="rate"><span>До 30 секунд</span><del>$10</del><b>$7,50</b></div><div class="rate"><span>Понад 30 с і до 1 хв</span><del>$12</del><b>$9,00</b></div><div class="rate"><span>Понад 1 хвилину</span><del>$15</del><b>$11,25</b></div><p>Нарізка, статичні субтитри, кольорокорекція, звукові ефекти, зум, тремтіння кадру та спалахи.</p><a target="_blank" rel="noopener" href="https://t.me/r3torz?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82%21%20%D0%9C%D0%B5%D0%BD%D0%B5%20%D1%86%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D0%B8%D0%B9%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20%D0%B7%D1%96%20%D0%B7%D0%BD%D0%B8%D0%B6%D0%BA%D0%BE%D1%8E%2025%25.">Замовити в Telegram ↗</a></article><article class="ticket"><h3>Динамічний</h3><div class="rate"><span>До 30 секунд</span><del>$15</del><b>$11,25</b></div><div class="rate"><span>Понад 30 с і до 1 хв</span><del>$17</del><b>$12,75</b></div><div class="rate"><span>Понад 1 хвилину</span><del>$20</del><b>$15,00</b></div><p>Анімовані субтитри, моушн-дизайн, графіка, футажі, кольорокорекція та обробка звуку.</p><a target="_blank" rel="noopener" href="https://t.me/r3torz?text=%D0%9F%D1%80%D0%B8%D0%B2%D1%96%D1%82%21%20%D0%9C%D0%B5%D0%BD%D0%B5%20%D1%86%D1%96%D0%BA%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D1%96%D1%87%D0%BD%D0%B8%D0%B9%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20%D0%B7%D1%96%20%D0%B7%D0%BD%D0%B8%D0%B6%D0%BA%D0%BE%D1%8E%2025%25.">Замовити в Telegram ↗</a></article></div><details><summary>Умови співпраці</summary><p>Передплата 50%. Термін погоджуємо до початку роботи. Три правки входять у вартість. Додаткові правки — +150 грн.</p><p>Для узгодження надсилаю відео з водяним знаком. Після повної оплати — чистий файл.</p></details></div></section>
+
+    <section class="section" id="about">
+      <span class="section-label">about me!</span>
+      <div class="about-grid reveal">
+        <div class="about-copy" style="grid-column:1/-1">
+          <svg class="postmark" viewBox="0 0 100 115" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="90" height="105" fill="#a3283c" stroke="#fffbee" stroke-width="9" stroke-dasharray="5 4"/><rect x="15" y="15" width="70" height="85" fill="none" stroke="#ffdb8e"/><g transform="translate(50 95) scale(0.64)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><circle cx="20" cy="78" r="17" fill="none" stroke="#3e342b" stroke-width="2"/><path d="M-21 72q14 -6 27 0t29 0m-56 6q14 -6 27 0t29 0m-56 6q14 -6 27 0t29 0" fill="none" stroke="#3e342b"/></svg><h2>About me</h2>
+          <p>Відеомонтажер із <strong>3-річним досвідом роботи</strong>!</p>
+          <div class="chips">
+            <span class="chip yellow">Premiere Pro</span>
+            <span class="chip green">After Effects</span>
+            <span class="chip pink">Motion Design</span>
+            <span class="chip blue">Ad Creatives</span>
+            <span class="chip yellow">Reels / Shorts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work"><svg class="ornaments" viewBox="0 0 245 178" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g class="swing"><path d="M36 0V79" stroke="#f2c879" stroke-width="2"/><rect x="28" y="44" width="16" height="14" rx="3" fill="#f3c36c"/><circle cx="36" cy="79" r="27" fill="#ba283b" stroke="#ffdf93" stroke-width="2"/><circle cx="36" cy="79" r="21.6" fill="none" stroke="#fff3d4" stroke-dasharray="2 4" stroke-width="2"/><polygon fill="#ffda81" points="36.0,62.3 40.3,73.0 51.9,73.8 43.0,81.3 45.8,92.5 36.0,86.4 26.2,92.5 29.0,81.3 20.1,73.8 31.7,73.0"/></g><g class="swing"><path d="M124 0V126" stroke="#f2c879" stroke-width="2"/><rect x="116" y="78" width="16" height="14" rx="3" fill="#f3c36c"/><circle cx="124" cy="126" r="40" fill="#dc993f" stroke="#ffdf93" stroke-width="2"/><circle cx="124" cy="126" r="32.0" fill="none" stroke="#fff3d4" stroke-dasharray="2 4" stroke-width="2"/><polygon fill="#ffda81" points="124.0,101.2 130.4,117.2 147.6,118.3 134.4,129.4 138.6,146.1 124.0,136.9 109.4,146.1 113.6,129.4 100.4,118.3 117.6,117.2"/></g><g class="swing"><path d="M206 0V65" stroke="#f2c879" stroke-width="2"/><rect x="198" y="32" width="16" height="14" rx="3" fill="#f3c36c"/><circle cx="206" cy="65" r="25" fill="#247359" stroke="#ffdf93" stroke-width="2"/><circle cx="206" cy="65" r="20.0" fill="none" stroke="#fff3d4" stroke-dasharray="2 4" stroke-width="2"/><polygon fill="#ffda81" points="206.0,49.5 210.0,59.5 220.7,60.2 212.5,67.1 215.1,77.5 206.0,71.8 196.9,77.5 199.5,67.1 191.3,60.2 202.0,59.5"/></g></svg>
+      <div class="section-head">
+        <div>
+          <span class="section-label">real works ↓</span>
+          <h2>Selected work<span style="color:var(--blue)">.</span></h2>
+          <p>12 відео · 4 добірки</p>
+        </div>
+      </div>
+
+      <div class="carousel-stack">
+        <section class="client-row reveal">
+          <div class="row-top">
+            <div class="row-top-left">
+              <span class="row-label yellow">carousel 01</span>
+              <div class="row-title-wrap">
+                <h3>Influencer</h3>
+                <p>3 selected client videos</p>
+              </div>
+            </div>
+            <svg class="sprig" viewBox="0 0 160 72" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g transform="translate(80 36) scale(1 1)"><path d="M0 0Q22 -10 75 -4Q48 6 0 0" fill="#7dba8c"/><path d="M4 -3l14 -19 -4 17M4 0l21 12 -11 -14" fill="#a6dba4"/><path d="M14 -3l14 -19 -4 17M14 0l21 12 -11 -14" fill="#a6dba4"/><path d="M24 -3l14 -19 -4 17M24 0l21 12 -11 -14" fill="#a6dba4"/><path d="M34 -3l14 -19 -4 17M34 0l21 12 -11 -14" fill="#a6dba4"/><path d="M44 -3l14 -19 -4 17M44 0l21 12 -11 -14" fill="#a6dba4"/><path d="M54 -3l14 -19 -4 17M54 0l21 12 -11 -14" fill="#a6dba4"/></g><g transform="translate(80 36) scale(-1 1)"><path d="M0 0Q22 -10 75 -4Q48 6 0 0" fill="#7dba8c"/><path d="M4 -3l14 -19 -4 17M4 0l21 12 -11 -14" fill="#a6dba4"/><path d="M14 -3l14 -19 -4 17M14 0l21 12 -11 -14" fill="#a6dba4"/><path d="M24 -3l14 -19 -4 17M24 0l21 12 -11 -14" fill="#a6dba4"/><path d="M34 -3l14 -19 -4 17M34 0l21 12 -11 -14" fill="#a6dba4"/><path d="M44 -3l14 -19 -4 17M44 0l21 12 -11 -14" fill="#a6dba4"/><path d="M54 -3l14 -19 -4 17M54 0l21 12 -11 -14" fill="#a6dba4"/></g><path d="M80 33C28 -24 24 57 78 35L54 63 68 60 78 68 82 36C136 57 128 -24 80 33L103 62 92 59 86 69Z" fill="#e8ac4a" stroke="#ffdf95" stroke-width="2"/><circle cx="80" cy="33" r="9" fill="#af1d33" stroke="#ffdc9c" stroke-width="2"/></svg>
+          </div>
+          <div class="carousel" id="carousel-1">
+            <button class="video-card" data-video="work-01.mp4" data-title="Expert Cut 01" data-desc="Клієнтський монтаж — динаміка, чіткий ритм і впевнена подача." data-poster="one-one-1.jpg">
+              <div class="video-thumb"><img loading="lazy" decoding="async" src="one-one-1.jpg" alt="Обкладинка 1(1)"><span class="play-stamp">▶</span></div>
+              <div class="video-info"><div class="video-meta"><span>CLIENT VIDEO</span><span>01 / 03</span></div><h4 class="video-title"><span>Expert Cut 01</span></h4><p class="video-sub">монтаж, темп, акцент</p></div>
+            </button>
+            <button class="video-card" data-video="work-02.mp4" data-title="Growth Edit 01" data-desc="Ще один кейс із цього набору — з чистою подачею та структурною анімацією." data-poster="sequence-29-1.jpg">
+              <div class="video-thumb"><img loading="lazy" decoding="async" src="sequence-29-1.jpg" alt="Обкладинка Sequence 29"><span class="play-stamp">▶</span></div>
+              <div class="video-info"><div class="video-meta"><span>CLIENT VIDEO</span><span>02 / 03</span></div><h4 class="video-title"><span>Growth Edit 01</span></h4><p class="video-sub">saas-like visual delivery</p></div>
+            </button>
+            <button class="video-card" data-video="work-03.mp4" data-title="Talking Head 01" data-desc="Приклад монтажу з фокусом на утримання уваги та візуальні підсилення." data-poster="sequence-35-1.jpg">
+              <div class="video-thumb"><img loading="lazy" decoding="async" src="sequence-35-1.jpg" alt="Обкладинка Sequence 35"><span class="play-stamp">▶</span></div>
+              <div class="video-info"><div class="video-meta"><span>CLIENT VIDEO</span><span>03 / 03</span></div><h4 class="video-title"><span>Talking Head 01</span></h4><p class="video-sub">editorial pacing / impact</p></div>
+            </button>
+          </div>
+        </section>
+
+        <section class="client-row reveal">
+          <div class="row-top">
+            <div class="row-top-left">
+              <span class="row-label green">carousel 02</span>
+              <div class="row-title-wrap">
+                <h3>Neo Bali</h3>
+                <p>3 promo / commercial videos</p>
+              </div>
+            </div>
+            <svg class="sprig" viewBox="0 0 160 72" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g transform="translate(80 36) scale(1 1)"><path d="M0 0Q22 -10 75 -4Q48 6 0 0" fill="#7dba8c"/><path d="M4 -3l14 -19 -4 17M4 0l21 12 -11 -14" fill="#a6dba4"/><path d="M14 -3l14 -19 -4 17M14 0l21 12 -11 -14" fill="#a6dba4"/><path d="M24 -3l14 -19 -4 17M24 0l21 12 -11 -14" fill="#a6dba4"/><path d="M34 -3l14 -19 -4 17M34 0l21 12 -11 -14" fill="#a6dba4"/><path d="M44 -3l14 -19 -4 17M44 0l21 12 -11 -14" fill="#a6dba4"/><path d="M54 -3l14 -19 -4 17M54 0l21 12 -11 -14" fill="#a6dba4"/></g><g transform="translate(80 36) scale(-1 1)"><path d="M0 0Q22 -10 75 -4Q48 6 0 0" fill="#7dba8c"/><path d="M4 -3l14 -19 -4 17M4 0l21 12 -11 -14" fill="#a6dba4"/><path d="M14 -3l14 -19 -4 17M14 0l21 12 -11 -14" fill="#a6dba4"/><path d="M24 -3l14 -19 -4 17M24 0l21 12 -11 -14" fill="#a6dba4"/><path d="M34 -3l14 -19 -4 17M34 0l21 12 -11 -14" fill="#a6dba4"/><path d="M44 -3l14 -19 -4 17M44 0l21 12 -11 -14" fill="#a6dba4"/><path d="M54 -3l14 -19 -4 17M54 0l21 12 -11 -14" fill="#a6dba4"/></g><path d="M80 33C28 -24 24 57 78 35L54 63 68 60 78 68 82 36C136 57 128 -24 80 33L103 62 92 59 86 69Z" fill="#e8ac4a" stroke="#ffdf95" stroke-width="2"/><circle cx="80" cy="33" r="9" fill="#af1d33" stroke="#ffdc9c" stroke-width="2"/></svg>
+          </div>
+          <div class="carousel" id="carousel-2">
+            <button class="video-card" data-video="work-04.mp4" data-title="Promo Edit 01" data-desc="Кейс із яскравішою комерційною подачею та промо-фокусом." data-poster="neo-bali-2-1.jpg">
+              <div class="video-thumb"><img loading="lazy" decoding="async" src="neo-bali-2-1.jpg" alt="Обкладинка NEO BALI 2"><span class="play-stamp">▶</span></div>
+              <div class="video-info"><div class="video-meta"><span>PROMO EDIT</span><span>01 / 03</span></div><h4 class="video-title"><span>Promo Edit 01</span></h4><p class="video-sub">promo energy / cleaner sell</p></div>
+            </button>
+            <button class="video-card" data-video="work-05.mp4" data-title="Promo Edit 02" data-desc="Другий ролик із серії Neo Bali — стильна подача і рекламний темп." data-poster="neo-bali-1-1.jpg">
+              <div class="video-thumb"><img loading="lazy" decoding="async" src="neo-bali-1-1.jpg" alt="Обкладинка NEO BALI 1"><span class="play-stamp">▶</span></div>
+              <div class="video-info"><div class="video-meta"><span>PROMO EDIT</span><span>02 / 03</span></div><h4 class="video-title"><span>Promo Edit 02</span></h4><p class="video-sub">visual hook / premium tempo</p></div>
+            </button>
+            <button class="video-card" data-video="work-06.mp4" data-title="Commercial Edit 01" data-desc="Додатковий кейс у цій каруселі — щоб набір виглядав повнішим і різноманітнішим." data-poster="sc-22-1.jpg">
+              <div class="video-thumb"><img loading="lazy" decoding="async" src="sc-22-1.jpg" alt="Обкладинка СЦ 22"><span class="play-stamp">▶</span></div>
+              <div class="video-info"><div class="video-meta"><span>AD / SOCIAL</span><span>03 / 03</span></div><h4 class="video-title"><span>Commercial Edit 01</span></h4><p class="video-sub">message first / punchy edit</p></div>
+            </button>
+          </div>
+        </section>
+
+        <section class="client-row reveal">
+          <div class="row-top">
+            <div class="row-top-left">
+              <span class="row-label pink">carousel 03</span>
+              <div class="row-title-wrap">
+                <h3>Naumenko</h3>
+                <p>3 motion / explainer videos</p>
+              </div>
+            </div>
+            <svg class="sprig" viewBox="0 0 160 72" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g transform="translate(80 36) scale(1 1)"><path d="M0 0Q22 -10 75 -4Q48 6 0 0" fill="#7dba8c"/><path d="M4 -3l14 -19 -4 17M4 0l21 12 -11 -14" fill="#a6dba4"/><path d="M14 -3l14 -19 -4 17M14 0l21 12 -11 -14" fill="#a6dba4"/><path d="M24 -3l14 -19 -4 17M24 0l21 12 -11 -14" fill="#a6dba4"/><path d="M34 -3l14 -19 -4 17M34 0l21 12 -11 -14" fill="#a6dba4"/><path d="M44 -3l14 -19 -4 17M44 0l21 12 -11 -14" fill="#a6dba4"/><path d="M54 -3l14 -19 -4 17M54 0l21 12 -11 -14" fill="#a6dba4"/></g><g transform="translate(80 36) scale(-1 1)"><path d="M0 0Q22 -10 75 -4Q48 6 0 0" fill="#7dba8c"/><path d="M4 -3l14 -19 -4 17M4 0l21 12 -11 -14" fill="#a6dba4"/><path d="M14 -3l14 -19 -4 17M14 0l21 12 -11 -14" fill="#a6dba4"/><path d="M24 -3l14 -19 -4 17M24 0l21 12 -11 -14" fill="#a6dba4"/><path d="M34 -3l14 -19 -4 17M34 0l21 12 -11 -14" fill="#a6dba4"/><path d="M44 -3l14 -19 -4 17M44 0l21 12 -11 -14" fill="#a6dba4"/><path d="M54 -3l14 -19 -4 17M54 0l21 12 -11 -14" fill="#a6dba4"/></g><path d="M80 33C28 -24 24 57 78 35L54 63 68 60 78 68 82 36C136 57 128 -24 80 33L103 62 92 59 86 69Z" fill="#e8ac4a" stroke="#ffdf95" stroke-width="2"/><circle cx="80" cy="33" r="9" fill="#af1d33" stroke="#ffdc9c" stroke-width="2"/></svg>
+          </div>
+          <div class="carousel" id="carousel-3">
+            <button class="video-card" data-video="work-07.mp4" data-title="Explainer Edit 01" data-desc="Ролик з більш структурною подачею та графічною ясністю." data-poster="naumenko-3-1.jpg">
+              <div class="video-thumb"><img loading="lazy" decoding="async" src="naumenko-3-1.jpg" alt="Обкладинка Naumenko 3"><span class="play-stamp">▶</span></div>
+              <div class="video-info"><div class="video-meta"><span>CLIENT VIDEO</span><span>01 / 03</span></div><h4 class="video-title"><span>Explainer Edit 01</span></h4><p class="video-sub">clarity / graphics / trust</p></div>
+            </button>
+            <button class="video-card" data-video="work-08.mp4" data-title="Explainer Edit 02" data-desc="Ще один ролик із набору Naumenko — з акцентом на візуальну простоту й читабельність." data-poster="naumenko-1-1.jpg">
+              <div class="video-thumb"><img loading="lazy" decoding="async" src="naumenko-1-1.jpg" alt="Обкладинка Naumenko 1"><span class="play-stamp">▶</span></div>
+              <div class="video-info"><div class="video-meta"><span>CLIENT VIDEO</span><span>02 / 03</span></div><h4 class="video-title"><span>Explainer Edit 02</span></h4><p class="video-sub">clean motion / explain better</p></div>
+            </button>
+            <button class="video-card" data-video="work-09.mp4" data-title="SaaS Motion 01" data-desc="Сюди ж додано Conversor — як контрастніший motion / SaaS кейс." data-poster="conversor-1.jpg">
+              <div class="video-thumb"><img loading="lazy" decoding="async" src="conversor-1.jpg" alt="Обкладинка Conversor"><span class="play-stamp">▶</span></div>
+              <div class="video-info"><div class="video-meta"><span>SAAS / MOTION</span><span>03 / 03</span></div><h4 class="video-title"><span>SaaS Motion 01</span></h4><p class="video-sub">dashboard feel / motion logic</p></div>
+            </button>
+          </div>
+        </section>
+
+        <section class="client-row reveal">
+          <div class="row-top">
+            <div class="row-top-left">
+              <span class="row-label blue">carousel 04</span>
+              <div class="row-title-wrap">
+                <h3>Variety</h3>
+                <p>3 mixed format videos</p>
+              </div>
+            </div>
+            <svg class="sprig" viewBox="0 0 160 72" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g transform="translate(80 36) scale(1 1)"><path d="M0 0Q22 -10 75 -4Q48 6 0 0" fill="#7dba8c"/><path d="M4 -3l14 -19 -4 17M4 0l21 12 -11 -14" fill="#a6dba4"/><path d="M14 -3l14 -19 -4 17M14 0l21 12 -11 -14" fill="#a6dba4"/><path d="M24 -3l14 -19 -4 17M24 0l21 12 -11 -14" fill="#a6dba4"/><path d="M34 -3l14 -19 -4 17M34 0l21 12 -11 -14" fill="#a6dba4"/><path d="M44 -3l14 -19 -4 17M44 0l21 12 -11 -14" fill="#a6dba4"/><path d="M54 -3l14 -19 -4 17M54 0l21 12 -11 -14" fill="#a6dba4"/></g><g transform="translate(80 36) scale(-1 1)"><path d="M0 0Q22 -10 75 -4Q48 6 0 0" fill="#7dba8c"/><path d="M4 -3l14 -19 -4 17M4 0l21 12 -11 -14" fill="#a6dba4"/><path d="M14 -3l14 -19 -4 17M14 0l21 12 -11 -14" fill="#a6dba4"/><path d="M24 -3l14 -19 -4 17M24 0l21 12 -11 -14" fill="#a6dba4"/><path d="M34 -3l14 -19 -4 17M34 0l21 12 -11 -14" fill="#a6dba4"/><path d="M44 -3l14 -19 -4 17M44 0l21 12 -11 -14" fill="#a6dba4"/><path d="M54 -3l14 -19 -4 17M54 0l21 12 -11 -14" fill="#a6dba4"/></g><path d="M80 33C28 -24 24 57 78 35L54 63 68 60 78 68 82 36C136 57 128 -24 80 33L103 62 92 59 86 69Z" fill="#e8ac4a" stroke="#ffdf95" stroke-width="2"/><circle cx="80" cy="33" r="9" fill="#af1d33" stroke="#ffdc9c" stroke-width="2"/></svg>
+          </div>
+          <div class="carousel" id="carousel-4">
+            <button class="video-card" data-video="work-10.mp4" data-title="Lifestyle Edit 01" data-desc="Більш різноманітний кейс для демонстрації твоєї широти по темах." data-poster="road-2-1.jpg">
+              <div class="video-thumb"><img loading="lazy" decoding="async" src="road-2-1.jpg" alt="Обкладинка Road 2"><span class="play-stamp">▶</span></div>
+              <div class="video-info"><div class="video-meta"><span>VARIETY EDIT</span><span>01 / 03</span></div><h4 class="video-title"><span>Lifestyle Edit 01</span></h4><p class="video-sub">different mood / still controlled</p></div>
+            </button>
+            <button class="video-card" data-video="work-11.mp4" data-title="Visual Story 01" data-desc="Яскравіший і більш атмосферний ролик для візуального контрасту." data-poster="flower-1.jpg">
+              <div class="video-thumb"><img loading="lazy" decoding="async" src="flower-1.jpg" alt="Обкладинка Flower"><span class="play-stamp">▶</span></div>
+              <div class="video-info"><div class="video-meta"><span>VISUAL STORY</span><span>02 / 03</span></div><h4 class="video-title"><span>Visual Story 01</span></h4><p class="video-sub">mood, colors, energy</p></div>
+            </button>
+            <button class="video-card" data-video="work-12.mp4" data-title="Hook Edit 01" data-desc="Ще один різноплановий ролик, щоб показати гнучкість стилю." data-poster="sequence-01-1.jpg">
+              <div class="video-thumb"><img loading="lazy" decoding="async" src="sequence-01-1.jpg" alt="Обкладинка Sequence 01"><span class="play-stamp">▶</span></div>
+              <div class="video-info"><div class="video-meta"><span>VARIETY EDIT</span><span>03 / 03</span></div><h4 class="video-title"><span>Hook Edit 01</span></h4><p class="video-sub">hooks / subtitles / flow</p></div>
+            </button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <span class="section-label">what i can do for you</span>
+      <h2>Let's make it<span style="color:var(--pink)">.</span></h2>
+      <div class="services-grid reveal">
+        <article class="service"><span class="number">01 / EDIT</span><div class="icon"><svg class="" viewBox="0 0 100 115" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="13" r="10" stroke="#c4974e" stroke-width="3" fill="none"/><rect x="38" y="14" width="24" height="19" fill="#efbf6a"/><circle cx="50" cy="66" r="44" fill="#af263a" stroke="#f1c574" stroke-width="3"/><path d="M18 53H82V86H18Z" fill="#fff1cd"/><path d="M18 54L82 42" stroke="#ffe4a6" stroke-width="10"/><path d="M45 60L61 69 45 78Z" fill="#ab2738"/></svg></div><h3>Video editing</h3><p>Відбираю кадри, вибудовую ритм, працюю зі звуком і кольором.</p></article>
+        <article class="service"><span class="number">02 / MOVE</span><div class="icon"><svg class="" viewBox="0 0 100 115" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="13" r="10" stroke="#c4974e" stroke-width="3" fill="none"/><rect x="38" y="14" width="24" height="19" fill="#efbf6a"/><circle cx="50" cy="66" r="44" fill="#14634b" stroke="#f1c574" stroke-width="3"/><polygon fill="#ffda81" points="49.0,38.0 55.5,54.1 72.8,55.3 59.5,66.4 63.7,83.2 49.0,74.0 34.3,83.2 38.5,66.4 25.2,55.3 42.5,54.1"/><polygon fill="#ffda81" points="77.0,38.0 79.1,43.2 84.6,43.5 80.3,47.1 81.7,52.5 77.0,49.5 72.3,52.5 73.7,47.1 69.4,43.5 74.9,43.2"/><polygon fill="#ffda81" points="23.0,70.0 24.6,73.9 28.7,74.1 25.5,76.8 26.5,80.9 23.0,78.6 19.5,80.9 20.5,76.8 17.3,74.1 21.4,73.9"/></svg></div><h3>Motion design</h3><p>Анімую титри, інфографіку й інтерфейси для відео про твій продукт.</p></article>
+        <article class="service"><span class="number">03 / SELL</span><div class="icon"><svg class="" viewBox="0 0 100 115" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="13" r="10" stroke="#c4974e" stroke-width="3" fill="none"/><rect x="38" y="14" width="24" height="19" fill="#efbf6a"/><circle cx="50" cy="66" r="44" fill="#bd7225" stroke="#f1c574" stroke-width="3"/><path d="M24 52H76V85H24Z" fill="#fff0c5"/><path d="M50 51V85M24 61H76" stroke="#a31e33" stroke-width="7"/><path d="M50 51C18 24 19 57 50 51C82 24 81 57 50 51" fill="none" stroke="#fff2c9" stroke-width="5"/></svg></div><h3>Ad creatives</h3><p>Монтую рекламу для Reels, TikTok і Shorts. Готую різні варіанти перших секунд для тестів.</p></article>
+      </div>
+      <div class="process"><strong>how it works:</strong><span>01. Бриф</span><span>→</span><span>02. Монтаж</span><span>→</span><span>03. Правки</span><span>→</span><span>04. Готовий результат ✦</span></div>
+    </section>
+
+    <section class="section contact" id="contact"><svg class="village" viewBox="0 0 1200 220" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="920" cy="58" r="35" fill="#ffe29e"/><circle cx="933" cy="49" r="32" fill="#083530"/><polygon fill="#ffda81" points="784.0,114.0 784.8,115.9 786.9,116.1 785.3,117.4 785.8,119.4 784.0,118.3 782.2,119.4 782.7,117.4 781.1,116.1 783.2,115.9"/><polygon fill="#ffda81" points="447.0,28.0 447.8,29.9 449.9,30.1 448.3,31.4 448.8,33.4 447.0,32.3 445.2,33.4 445.7,31.4 444.1,30.1 446.2,29.9"/><polygon fill="#ffda81" points="346.0,93.0 346.5,94.3 347.9,94.4 346.8,95.3 347.2,96.6 346.0,95.9 344.8,96.6 345.2,95.3 344.1,94.4 345.5,94.3"/><polygon fill="#ffda81" points="309.0,109.0 310.0,111.6 312.8,111.8 310.7,113.5 311.4,116.2 309.0,114.8 306.6,116.2 307.3,113.5 305.2,111.8 308.0,111.6"/><polygon fill="#ffda81" points="26.0,61.0 27.3,64.2 30.8,64.5 28.1,66.7 28.9,70.0 26.0,68.2 23.1,70.0 23.9,66.7 21.2,64.5 24.7,64.2"/><polygon fill="#ffda81" points="236.0,10.0 236.8,11.9 238.9,12.1 237.3,13.4 237.8,15.4 236.0,14.3 234.2,15.4 234.7,13.4 233.1,12.1 235.2,11.9"/><polygon fill="#ffda81" points="1006.0,99.0 1007.3,102.2 1010.8,102.5 1008.1,104.7 1008.9,108.0 1006.0,106.2 1003.1,108.0 1003.9,104.7 1001.2,102.5 1004.7,102.2"/><polygon fill="#ffda81" points="623.0,71.0 623.5,72.3 624.9,72.4 623.8,73.3 624.2,74.6 623.0,73.9 621.8,74.6 622.2,73.3 621.1,72.4 622.5,72.3"/><polygon fill="#ffda81" points="520.0,114.0 520.8,115.9 522.9,116.1 521.3,117.4 521.8,119.4 520.0,118.3 518.2,119.4 518.7,117.4 517.1,116.1 519.2,115.9"/><polygon fill="#ffda81" points="669.0,47.0 669.5,48.3 670.9,48.4 669.8,49.3 670.2,50.6 669.0,49.9 667.8,50.6 668.2,49.3 667.1,48.4 668.5,48.3"/><polygon fill="#ffda81" points="1110.0,89.0 1111.0,91.6 1113.8,91.8 1111.7,93.5 1112.4,96.2 1110.0,94.8 1107.6,96.2 1108.3,93.5 1106.2,91.8 1109.0,91.6"/><polygon fill="#ffda81" points="68.0,125.0 68.8,126.9 70.9,127.1 69.3,128.4 69.8,130.4 68.0,129.3 66.2,130.4 66.7,128.4 65.1,127.1 67.2,126.9"/><polygon fill="#ffda81" points="647.0,51.0 647.5,52.3 648.9,52.4 647.8,53.3 648.2,54.6 647.0,53.9 645.8,54.6 646.2,53.3 645.1,52.4 646.5,52.3"/><polygon fill="#ffda81" points="636.0,19.0 636.8,20.9 638.9,21.1 637.3,22.4 637.8,24.4 636.0,23.3 634.2,24.4 634.7,22.4 633.1,21.1 635.2,20.9"/><polygon fill="#ffda81" points="313.0,109.0 314.3,112.2 317.8,112.5 315.1,114.7 315.9,118.0 313.0,116.2 310.1,118.0 310.9,114.7 308.2,112.5 311.7,112.2"/><polygon fill="#ffda81" points="581.0,40.0 582.0,42.6 584.8,42.8 582.7,44.5 583.4,47.2 581.0,45.8 578.6,47.2 579.3,44.5 577.2,42.8 580.0,42.6"/><polygon fill="#ffda81" points="405.0,16.0 406.3,19.2 409.8,19.5 407.1,21.7 407.9,25.0 405.0,23.2 402.1,25.0 402.9,21.7 400.2,19.5 403.7,19.2"/><polygon fill="#ffda81" points="315.0,90.0 315.8,91.9 317.9,92.1 316.3,93.4 316.8,95.4 315.0,94.3 313.2,95.4 313.7,93.4 312.1,92.1 314.2,91.9"/><polygon fill="#ffda81" points="664.0,68.0 664.8,69.9 666.9,70.1 665.3,71.4 665.8,73.4 664.0,72.3 662.2,73.4 662.7,71.4 661.1,70.1 663.2,69.9"/><polygon fill="#ffda81" points="269.0,66.0 270.0,68.6 272.8,68.8 270.7,70.5 271.4,73.2 269.0,71.8 266.6,73.2 267.3,70.5 265.2,68.8 268.0,68.6"/><polygon fill="#ffda81" points="1042.0,104.0 1042.8,105.9 1044.9,106.1 1043.3,107.4 1043.8,109.4 1042.0,108.3 1040.2,109.4 1040.7,107.4 1039.1,106.1 1041.2,105.9"/><polygon fill="#ffda81" points="1089.0,108.0 1089.8,109.9 1091.9,110.1 1090.3,111.4 1090.8,113.4 1089.0,112.3 1087.2,113.4 1087.7,111.4 1086.1,110.1 1088.2,109.9"/><polygon fill="#ffda81" points="173.0,87.0 173.8,88.9 175.9,89.1 174.3,90.4 174.8,92.4 173.0,91.3 171.2,92.4 171.7,90.4 170.1,89.1 172.2,88.9"/><polygon fill="#ffda81" points="534.0,47.0 534.8,48.9 536.9,49.1 535.3,50.4 535.8,52.4 534.0,51.3 532.2,52.4 532.7,50.4 531.1,49.1 533.2,48.9"/><polygon fill="#ffda81" points="801.0,32.0 802.0,34.6 804.8,34.8 802.7,36.5 803.4,39.2 801.0,37.8 798.6,39.2 799.3,36.5 797.2,34.8 800.0,34.6"/><polygon fill="#ffda81" points="826.0,13.0 827.3,16.2 830.8,16.5 828.1,18.7 828.9,22.0 826.0,20.2 823.1,22.0 823.9,18.7 821.2,16.5 824.7,16.2"/><polygon fill="#ffda81" points="742.0,112.0 743.0,114.6 745.8,114.8 743.7,116.5 744.4,119.2 742.0,117.8 739.6,119.2 740.3,116.5 738.2,114.8 741.0,114.6"/><polygon fill="#ffda81" points="513.0,106.0 513.8,107.9 515.9,108.1 514.3,109.4 514.8,111.4 513.0,110.3 511.2,111.4 511.7,109.4 510.1,108.1 512.2,107.9"/><polygon fill="#ffda81" points="1176.0,110.0 1177.3,113.2 1180.8,113.5 1178.1,115.7 1178.9,119.0 1176.0,117.2 1173.1,119.0 1173.9,115.7 1171.2,113.5 1174.7,113.2"/><polygon fill="#ffda81" points="699.0,118.0 699.8,119.9 701.9,120.1 700.3,121.4 700.8,123.4 699.0,122.3 697.2,123.4 697.7,121.4 696.1,120.1 698.2,119.9"/><polygon fill="#ffda81" points="760.0,12.0 760.5,13.3 761.9,13.4 760.8,14.3 761.2,15.6 760.0,14.9 758.8,15.6 759.2,14.3 758.1,13.4 759.5,13.3"/><polygon fill="#ffda81" points="923.0,95.0 924.0,97.6 926.8,97.8 924.7,99.5 925.4,102.2 923.0,100.8 920.6,102.2 921.3,99.5 919.2,97.8 922.0,97.6"/><path d="M0 76Q180 197 360 126T780 129T1200 92V220H0" fill="#166252"/><g transform="translate(0 188) scale(0.74)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(51 188) scale(0.96)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(102 188) scale(0.51)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(153 188) scale(0.5)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(204 188) scale(0.66)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(255 188) scale(0.72)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(306 188) scale(0.69)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(357 188) scale(0.77)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(408 188) scale(0.79)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(459 188) scale(1.0)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(510 188) scale(0.99)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(561 188) scale(0.63)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(612 188) scale(0.69)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(663 188) scale(0.54)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(714 188) scale(0.93)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(765 188) scale(0.49)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(816 188) scale(0.83)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(867 188) scale(0.97)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(918 188) scale(1.04)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(969 188) scale(1.05)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(1020 188) scale(0.46)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(1071 188) scale(0.87)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(1122 188) scale(0.71)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(1173 188) scale(0.71)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(50 191) scale(1)"><rect x="-39" y="-64" width="78" height="67" fill="#9c2434"/><path d="M-42 -60L0 -104 42 -60Z" fill="#9c2434"/><path d="M21 -76V-98H31V-63" fill="#9d3840"/><path d="M-45 -59L0 -104 45 -59" stroke="#fff5dc" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-71" r="8" fill="#ffdf80"/><rect x="-9" y="-33" width="18" height="35" rx="6" fill="#482d2b"/><g class="warm" style="animation-delay:-0.0s"><rect x="-29" y="-44" width="14" height="24" fill="#ffdb73"/><path d="M-22 -44v24M-29 -32h14" stroke="#843c24" stroke-width="2"/></g><g class="warm" style="animation-delay:-0.0s"><rect x="15" y="-44" width="14" height="24" fill="#ffdb73"/><path d="M22 -44v24M15 -32h14" stroke="#843c24" stroke-width="2"/></g></g><g transform="translate(205 191) scale(0.76)"><rect x="-39" y="-64" width="78" height="67" fill="#ce7453"/><path d="M-42 -60L0 -104 42 -60Z" fill="#ce7453"/><path d="M21 -76V-98H31V-63" fill="#9d3840"/><path d="M-45 -59L0 -104 45 -59" stroke="#fff5dc" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-71" r="8" fill="#ffdf80"/><rect x="-9" y="-33" width="18" height="35" rx="6" fill="#482d2b"/><g class="warm" style="animation-delay:-0.44s"><rect x="-29" y="-44" width="14" height="24" fill="#ffdb73"/><path d="M-22 -44v24M-29 -32h14" stroke="#843c24" stroke-width="2"/></g><g class="warm" style="animation-delay:-0.44s"><rect x="15" y="-44" width="14" height="24" fill="#ffdb73"/><path d="M22 -44v24M15 -32h14" stroke="#843c24" stroke-width="2"/></g></g><g transform="translate(300 191) scale(1)"><rect x="-39" y="-64" width="78" height="67" fill="#125247"/><path d="M-42 -60L0 -104 42 -60Z" fill="#125247"/><path d="M21 -76V-98H31V-63" fill="#9d3840"/><path d="M-45 -59L0 -104 45 -59" stroke="#fff5dc" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-71" r="8" fill="#ffdf80"/><rect x="-9" y="-33" width="18" height="35" rx="6" fill="#482d2b"/><g class="warm" style="animation-delay:-0.88s"><rect x="-29" y="-44" width="14" height="24" fill="#ffdb73"/><path d="M-22 -44v24M-29 -32h14" stroke="#843c24" stroke-width="2"/></g><g class="warm" style="animation-delay:-0.88s"><rect x="15" y="-44" width="14" height="24" fill="#ffdb73"/><path d="M22 -44v24M15 -32h14" stroke="#843c24" stroke-width="2"/></g></g><g transform="translate(420 191) scale(0.85)"><rect x="-39" y="-64" width="78" height="67" fill="#9c2434"/><path d="M-42 -60L0 -104 42 -60Z" fill="#9c2434"/><path d="M21 -76V-98H31V-63" fill="#9d3840"/><path d="M-45 -59L0 -104 45 -59" stroke="#fff5dc" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-71" r="8" fill="#ffdf80"/><rect x="-9" y="-33" width="18" height="35" rx="6" fill="#482d2b"/><g class="warm" style="animation-delay:-1.32s"><rect x="-29" y="-44" width="14" height="24" fill="#ffdb73"/><path d="M-22 -44v24M-29 -32h14" stroke="#843c24" stroke-width="2"/></g><g class="warm" style="animation-delay:-1.32s"><rect x="15" y="-44" width="14" height="24" fill="#ffdb73"/><path d="M22 -44v24M15 -32h14" stroke="#843c24" stroke-width="2"/></g></g><g transform="translate(590 191) scale(1)"><rect x="-39" y="-64" width="78" height="67" fill="#ce7453"/><path d="M-42 -60L0 -104 42 -60Z" fill="#ce7453"/><path d="M21 -76V-98H31V-63" fill="#9d3840"/><path d="M-45 -59L0 -104 45 -59" stroke="#fff5dc" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-71" r="8" fill="#ffdf80"/><rect x="-9" y="-33" width="18" height="35" rx="6" fill="#482d2b"/><g class="warm" style="animation-delay:-1.76s"><rect x="-29" y="-44" width="14" height="24" fill="#ffdb73"/><path d="M-22 -44v24M-29 -32h14" stroke="#843c24" stroke-width="2"/></g><g class="warm" style="animation-delay:-1.76s"><rect x="15" y="-44" width="14" height="24" fill="#ffdb73"/><path d="M22 -44v24M15 -32h14" stroke="#843c24" stroke-width="2"/></g></g><g transform="translate(710 191) scale(0.72)"><rect x="-39" y="-64" width="78" height="67" fill="#125247"/><path d="M-42 -60L0 -104 42 -60Z" fill="#125247"/><path d="M21 -76V-98H31V-63" fill="#9d3840"/><path d="M-45 -59L0 -104 45 -59" stroke="#fff5dc" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-71" r="8" fill="#ffdf80"/><rect x="-9" y="-33" width="18" height="35" rx="6" fill="#482d2b"/><g class="warm" style="animation-delay:-2.2s"><rect x="-29" y="-44" width="14" height="24" fill="#ffdb73"/><path d="M-22 -44v24M-29 -32h14" stroke="#843c24" stroke-width="2"/></g><g class="warm" style="animation-delay:-2.2s"><rect x="15" y="-44" width="14" height="24" fill="#ffdb73"/><path d="M22 -44v24M15 -32h14" stroke="#843c24" stroke-width="2"/></g></g><g transform="translate(865 191) scale(0.88)"><rect x="-39" y="-64" width="78" height="67" fill="#9c2434"/><path d="M-42 -60L0 -104 42 -60Z" fill="#9c2434"/><path d="M21 -76V-98H31V-63" fill="#9d3840"/><path d="M-45 -59L0 -104 45 -59" stroke="#fff5dc" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-71" r="8" fill="#ffdf80"/><rect x="-9" y="-33" width="18" height="35" rx="6" fill="#482d2b"/><g class="warm" style="animation-delay:-2.64s"><rect x="-29" y="-44" width="14" height="24" fill="#ffdb73"/><path d="M-22 -44v24M-29 -32h14" stroke="#843c24" stroke-width="2"/></g><g class="warm" style="animation-delay:-2.64s"><rect x="15" y="-44" width="14" height="24" fill="#ffdb73"/><path d="M22 -44v24M15 -32h14" stroke="#843c24" stroke-width="2"/></g></g><g transform="translate(1000 191) scale(0.9)"><rect x="-39" y="-64" width="78" height="67" fill="#ce7453"/><path d="M-42 -60L0 -104 42 -60Z" fill="#ce7453"/><path d="M21 -76V-98H31V-63" fill="#9d3840"/><path d="M-45 -59L0 -104 45 -59" stroke="#fff5dc" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-71" r="8" fill="#ffdf80"/><rect x="-9" y="-33" width="18" height="35" rx="6" fill="#482d2b"/><g class="warm" style="animation-delay:-3.08s"><rect x="-29" y="-44" width="14" height="24" fill="#ffdb73"/><path d="M-22 -44v24M-29 -32h14" stroke="#843c24" stroke-width="2"/></g><g class="warm" style="animation-delay:-3.08s"><rect x="15" y="-44" width="14" height="24" fill="#ffdb73"/><path d="M22 -44v24M15 -32h14" stroke="#843c24" stroke-width="2"/></g></g><g transform="translate(1110 191) scale(1.1)"><rect x="-39" y="-64" width="78" height="67" fill="#125247"/><path d="M-42 -60L0 -104 42 -60Z" fill="#125247"/><path d="M21 -76V-98H31V-63" fill="#9d3840"/><path d="M-45 -59L0 -104 45 -59" stroke="#fff5dc" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-71" r="8" fill="#ffdf80"/><rect x="-9" y="-33" width="18" height="35" rx="6" fill="#482d2b"/><g class="warm" style="animation-delay:-3.52s"><rect x="-29" y="-44" width="14" height="24" fill="#ffdb73"/><path d="M-22 -44v24M-29 -32h14" stroke="#843c24" stroke-width="2"/></g><g class="warm" style="animation-delay:-3.52s"><rect x="15" y="-44" width="14" height="24" fill="#ffdb73"/><path d="M22 -44v24M15 -32h14" stroke="#843c24" stroke-width="2"/></g></g><g transform="translate(125 202) scale(1.23)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(365 202) scale(1.23)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(500 202) scale(1.23)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(778 202) scale(1.23)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(954 202) scale(1.23)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><g transform="translate(1195 202) scale(1.23)"><path d="M-4 0h8v-20h-8" fill="#704132"/><path d="M-32 -10 Q0 -1 32 -10L0 -61Z" fill="#0d5246"/><path d="M-32 -10q32 9 64 0l-4 -7q-28 8 -56 0Z" fill="#feeed4"/><path d="M-26 -33 Q0 -24 26 -33L0 -84Z" fill="#166852"/><path d="M-26 -33q26 9 52 0l-4 -7q-22 8 -44 0Z" fill="#feeed4"/><path d="M-20 -56 Q0 -47 20 -56L0 -107Z" fill="#218268"/><path d="M-20 -56q20 9 40 0l-4 -7q-16 8 -32 0Z" fill="#feeed4"/><polygon fill="#ffda81" points="0.0,-116.0 2.3,-110.2 8.6,-109.8 3.8,-105.8 5.3,-99.7 0.0,-103.0 -5.3,-99.7 -3.8,-105.8 -8.6,-109.8 -2.3,-110.2"/></g><path d="M0 180Q110 158 235 189T536 186T840 184T1200 171V221H0Z" fill="#fff7e5"/></svg>
+      <span class="section-label">Season’s greetings!</span>
+      <h2>Have a project<span> in mind?</span></h2>
+      <p>Напиши мені в Telegram. Обговоримо ідею, тривалість ролика й терміни монтажу.</p>
+      <div class="actions">
+        <a class="btn" href="https://t.me/r3torz" target="_blank" rel="noopener"><span class="square">↗</span> MESSAGE ME</a>
+        <button class="btn secondary" id="copy">COPY @R3TORZ</button>
+      </div>
+      <div class="contact-sticker" aria-hidden="true">Merry<br>Christmas<br>✦</div>
+    </section>
+
+    <footer class="footer">
+      <span>R3TORZ / VIDEO EDITING © <span id="year">2026</span></span>
+      <a href="https://t.me/r3torz_portfolio" target="_blank" rel="noopener">PORTFOLIO ↗</a>
+      <a href="#home">BACK TO TOP ↑</a>
+    </footer>
+  </main>
+
+  <dialog class="modal" id="preview">
+    <div class="modal-content">
+      <div class="modal-top">
+        <h2 id="modalTitle">Video preview</h2>
+        <button class="close" aria-label="Закрити">×</button>
+      </div>
+      <p id="modalDesc"></p>
+      <div class="video-area" id="videoArea"><div class="empty">Click a card to watch. ✳</div></div>
+      <div class="actions">
+        <a class="btn" href="https://t.me/r3torz_portfolio" target="_blank" rel="noopener"><span class="square">↗</span> REAL PORTFOLIO</a>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script>
+    const dialog=document.getElementById('preview');
+    const area=document.getElementById('videoArea');
+    const modalTitle=document.getElementById('modalTitle');
+    const modalDesc=document.getElementById('modalDesc');
+
+    function setVideo(src, poster=''){
+      area.replaceChildren();
+      if(src){
+        const v=document.createElement('video');
+        v.src=src;
+        v.poster=poster;
+        v.controls=true;
+        v.playsInline=true;
+        v.preload='metadata';
+        area.append(v);
+        v.addEventListener('error',()=>{const msg=document.createElement('p');msg.className='empty';msg.textContent='Не вдалося відкрити відео. Розпакуй весь архів і відкрий index.html повторно.';area.replaceChildren(msg);});
+        v.play().catch(()=>{});
+      }else{
+        const e=document.createElement('div');
+        e.className='empty';
+        e.textContent='Video not found. ✳';
+        area.append(e);
+      }
+    }
+
+    document.querySelectorAll('.video-card').forEach(card=>{
+      card.addEventListener('click',()=>{
+        modalTitle.textContent=card.dataset.title;
+        modalDesc.textContent=card.dataset.desc;
+        setVideo(card.dataset.video, card.dataset.poster);
+        dialog.showModal();
+      });
+    });
+
+    dialog.querySelector('.close').onclick=()=>dialog.close();
+    dialog.addEventListener('click',e=>{ if(e.target===dialog) dialog.close(); });
+    dialog.addEventListener('close',()=>{ area.querySelector('video')?.pause(); });
+
+    const menu=document.querySelector('.menu-toggle');
+    const links=document.querySelector('.links');
+    menu?.addEventListener('click',()=>{
+      const open=links.classList.toggle('open');
+      menu.setAttribute('aria-expanded',String(open));
+    });
+    links?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+      links.classList.remove('open');
+      menu?.setAttribute('aria-expanded','false');
+    }));
+
+    const navLinks=[...document.querySelectorAll('.nav-link')];
+    function updateNav(){
+      let active='home';
+      ['prices','about','work','services','contact'].forEach(id=>{
+        const el=document.getElementById(id);
+        if(el && el.getBoundingClientRect().top < 170) active=id;
+      });
+      navLinks.forEach(a=>a.classList.toggle('active', a.hash === '#'+active));
+    }
+    window.addEventListener('scroll', updateNav, {passive:true});
+    updateNav();
+
+    let toastTimer;
+    function toast(message){
+      const t=document.getElementById('toast');
+      t.textContent=message;
+      t.hidden=false;
+      clearTimeout(toastTimer);
+      toastTimer=setTimeout(()=>{t.hidden=true}, 2500);
+    }
+    document.getElementById('copy').addEventListener('click', async ()=>{
+      try{
+        await navigator.clipboard.writeText('@r3torz');
+        toast('Telegram скопійовано ✳');
+      }catch(err){
+        const ta=document.createElement('textarea');
+        ta.value='@r3torz';
+        document.body.append(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        toast('Telegram: @r3torz');
+      }
+    });
+
+    if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      }), {threshold:.1});
+      document.querySelectorAll('.reveal').forEach(el=>{
+        el.classList.add('wait');
+        observer.observe(el);
+      });
+    }else{
+      document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+    }
+
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+<script src="motion.js"></script></body>
+</html>

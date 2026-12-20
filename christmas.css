@@ -1,0 +1,61 @@
+
+
+:root{--blue:#11604b;--pink:#ae2338;--green:#8bc8a4;--yellow:#f4c15e;--fir:#073c32;--wine:#992034;--vanilla:#fff4d9}
+body{background-color:#123f36;background-image:linear-gradient(#fff2 1px,transparent 1px),linear-gradient(90deg,#fff2 1px,transparent 1px)}
+.nav{background:#fff9ebf5}.logo i,.nav-link[href="#prices"]{color:var(--wine)}
+.hero{background:linear-gradient(#fff1d74d,#fff8e53b);color:var(--fir)}
+.hero-title:before{border-color:var(--wine)}
+.hero .stick-two,.hero .scribble-left,.chip.pink,.circle-link.pink{color:white;background:var(--wine)}
+.hero .btn:not(.secondary),.contact .btn:not(.secondary){background:var(--fir)}
+.hero .eyebrow,.section-label{font:700 22px var(--hand);color:var(--wine)}
+.hero .eyebrow{margin-bottom:43px}
+.hero-note{color:var(--wine);font:700 22px var(--game)}
+.floats svg:nth-child(3) rect:first-child{fill:#b83243}
+.floats svg:nth-child(1) path:nth-child(3){fill:#9e1832}
+.floats svg:nth-child(1) path:last-child{fill:#ffbd8c}
+.garland{position:absolute;inset:0 0 auto;width:100%;height:50px;pointer-events:none;overflow:visible}
+.garland circle{animation:twinkle 2.3s ease-in-out infinite alternate;}
+@keyframes twinkle{to{opacity:.5}}
+#prices{background:var(--vanilla);color:var(--fir);border-bottom:3px double #e5c38d}
+.stage{position:relative;background:#092e28 url(stage.svg) center/100% 100% no-repeat;aspect-ratio:12/5;color:var(--vanilla);display:grid;place-items:center;text-align:center;container-type:inline-size}
+.bill{position:relative;display:grid;justify-items:center;gap:1.25cqw;padding-top:2cqw}
+.bill small{font:800 1.35cqw var(--sf);letter-spacing:.26em;color:#ffce76}
+.bill h2{font:italic 700 5.9cqw/1.16 "Lora",Georgia,serif;margin:0}
+.bill strong{font:900 12cqw/1 var(--sf);color:#ffcb6b;display:block;letter-spacing:-.04em}
+.bill a{font:600 2.2cqw/1.2 var(--sf);margin-top:.65cqw}
+.bill a:hover{text-decoration:underline}
+.deals{padding:45px 6% 52px;max-width:1140px;margin:auto;text-align:center}
+.deals h2{font:bold clamp(26px,4vw,52px)/1.15 var(--game);margin:0 0 32px}
+.deals h2:before,.deals h2:after{content:'✦';color:#bd8427;font-size:.58em;vertical-align:middle;margin:0 .65em}
+.tickets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ticket{--tone:var(--fir);background:#fffcf4;border:1px solid #d8bb87;box-shadow:0 5px 0 #e9d4ac;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-align:left}
+.ticket:last-child{--tone:var(--wine)}
+.ticket h3{margin:0;background:var(--tone);color:var(--vanilla);font:bold 29px var(--game);text-align:center;padding:18px}
+.rate{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;margin:0 6%;padding:19px 0;border-bottom:1px dashed #d5c3a1;font-size:clamp(14px,1.3vw,17px)}
+.rate del{color:#766d61;text-decoration-color:var(--wine)}
+.rate b{font-size:clamp(21px,2.25vw,30px);color:var(--tone);min-width:3.6em;text-align:right;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ticket p{margin:22px 6%;line-height:1.5;font-size:16px;flex:1}
+.ticket a{display:block;margin:0 6% 24px;background:var(--tone);color:var(--vanilla);text-align:center;font-weight:700;padding:16px;border-radius:7px;transition:.25s}
+.ticket a:hover{box-shadow:0 4px 0 #f4c15e;transform:translateY(-3px)}
+.deals details{line-height:1.6;max-width:600px;margin:30px auto 16px}
+.deals summary{cursor:pointer;font-weight:bold}
+#about .about-copy p strong{background:linear-gradient(transparent 72%,#f4c15e 72% 94%,transparent 94%)}
+@media(max-width:1000px){.nav-link{padding:9px 6px;letter-spacing:.8px}.nav-right .circle-link{display:none}}
+@media(max-width:810px){.tickets{grid-template-columns:1fr}.deals{padding:30px 4%}.rate{gap:7px}.deals h2{margin-bottom:22px}.ticket p{font-size:15px}}
+@media(max-width:650px){
+.stage{aspect-ratio:1.56;background-size:100% 100%}
+.bill{gap:2.2cqw}.bill small{font-size:2cqw}.bill h2{font-size:6.15cqw}.bill strong{font-size:15cqw}.bill a{font-size:3.4cqw}
+.hero .eyebrow{font-size:17px;margin-bottom:58px}.hero .floats svg:first-child{top:7%;width:20%}.hero .floats svg:nth-child(2){top:9%}
+.garland{height:32px}.hero-note{font-size:19px!important}.nav-link{padding:11px}.ticket h3{font-size:25px}.deals h2:before,.deals h2:after{margin:0 .28em}
+}
+
+.bill h2{white-space:nowrap}
+.ticket p,.ticket a,.deals details,.rate>span,.process span,#toast{font-family:var(--game);font-size:21px;line-height:1.2}
+.ticket p,.deals details{font-weight:500}
+.rate>span{font-size:clamp(17px,1.65vw,21px);font-weight:600}
+.rate del,.rate b{font-family:var(--sf)}
+.process span{letter-spacing:0}
+@media(max-width:650px){.ticket p,.ticket a,.deals details,.process span{font-size:19px}.ticket h3{font-size:28px}.bill a{font-size:3.1cqw}}
+@font-face{font-family:Lora;src:url(lora.woff) format('woff');font-style:italic;font-weight:700;font-display:swap}
+.garland circle:nth-of-type(even){animation:none}
+.motion-rest .swing,.motion-rest .warm,.motion-rest .garland circle,.motion-rest .floats *,.motion-rest .dot{animation-play-state:paused}

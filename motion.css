@@ -1,0 +1,66 @@
+.paper{overflow:clip}
+.nav:after{content:"";position:absolute;bottom:-1px;left:0;height:3px;width:100%;transform:scaleX(var(--played,0));transform-origin:left;background:linear-gradient(90deg,var(--blue) 35%,var(--pink) 35% 66%,var(--yellow) 66%)}
+.motion{display:flex;align-items:center;gap:7px;background:none;border:0;font-size:10px;font-weight:800;letter-spacing:1px;padding:9px}
+.motion b{display:grid;place-items:center;background:var(--yellow);width:22px;height:22px;border-radius:50%}
+.hero{isolation:isolate;min-height:clamp(620px,79vh,830px)}
+.hero-left{align-items:center}.hero-right{height:auto}
+.pill-motion{bottom:-35px}.pill-edit{bottom:auto;top:-30px}
+.hero-title{font-size:min(9.7vw,134px);padding:16px 10px}
+.eyebrow{margin-bottom:32px}.available{margin-top:58px}
+.hero-main{z-index:2}.hero-title-wrap{perspective:700px}
+.hero-title span{display:inline-block;animation:cutIn .75s cubic-bezier(.18,.86,.27,1.32) backwards;animation-delay:calc(var(--n)*65ms)}
+@keyframes cutIn{from{opacity:0;transform:translateY(45%) rotateX(-90deg) rotate(-10deg)}}
+.hero-title:before{animation:ink .65s .35s backwards}
+@keyframes ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -5% 0 -5%)}}
+.floats{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.floats svg,.floats i{position:absolute;left:var(--x);top:var(--y);width:var(--w);animation:bob var(--s,6s) ease-in-out infinite alternate;animation-delay:var(--d,-2s);translate:calc(var(--mx,0px)*var(--depth,1)) calc(var(--my,0px)*var(--depth,1))}
+.floats svg{filter:drop-shadow(2px 3px 0 #15151221)}
+.floats i{aspect-ratio:1;background:var(--c);clip-path:polygon(50% 0,63% 35%,100% 50%,63% 63%,50% 100%,37% 64%,0 50%,37% 35%)}
+@keyframes bob{from{transform:translate(-6px,-8px) rotate(-9deg)}to{transform:translate(12px,13px) rotate(9deg)}}
+.flight{stroke-dasharray:6 7;animation:trace 3s linear infinite}
+@keyframes trace{to{stroke-dashoffset:-52}}
+.portrait-card,.mini-shot{transition:transform .48s cubic-bezier(.2,.9,.3,1.4)}
+.portrait-card:hover,.mini-shot:hover{transform:rotate(0) scale(1.04)}
+.video-thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s}
+.video-thumb video.running{opacity:1}
+.play-stamp{transition:transform .3s,background .3s}
+.video-card:hover .play-stamp{transform:rotate(-9deg) scale(.92);background:var(--yellow)}
+.video-card{transition:transform .24s,box-shadow .24s}
+.video-card:hover{transform:translateY(-7px) rotate(-1deg);box-shadow:5px 6px var(--blue)}
+.video-card:nth-child(2):hover{transform:translateY(-7px) rotate(1deg);box-shadow:5px 6px var(--pink)}
+.video-card:last-child:hover{box-shadow:5px 6px var(--green)}
+.chip:hover{rotate:-5deg;scale:1.08}.chip{transition:.25s}
+.service:hover .icon,.contact-sticker:hover{animation:wiggle .6s ease}
+@keyframes wiggle{30%{rotate:-13deg}60%{rotate:12deg}}
+.service .icon{width:max-content}
+.modal[open]{animation:pop .25s ease-out}
+@keyframes pop{from{transform:translateY(16px) scale(.95);opacity:.1}}
+body:has(dialog[open]){overflow:hidden}
+body:has(dialog[open]) main *{animation-play-state:paused}
+.sticker-pop{position:fixed;pointer-events:none;z-index:99;width:10px;height:13px}
+html.off *,html.off *:before,html.off *:after{animation:none!important;transition:none!important;scroll-behavior:auto}
+html.off{scroll-behavior:auto}.off .wait{opacity:1;transform:none}
+@media(max-width:1100px){
+.hero{grid-template-columns:1fr 1fr;gap:38px 24px;padding:65px 7% 100px}
+.hero-main{grid-column:1/-1;grid-row:1}.hero-title{font-size:min(15vw,130px)}
+.hero-left .portrait-card,.hero-right .mini-shot{width:min(90%,230px)}
+.floats svg{width:14%}.floats svg:nth-child(2){top:46%}.floats svg:nth-child(3){top:76%;left:44%;width:10%}
+.pill-edit,.pill-motion{display:none}.hero-note{position:absolute;bottom:16px}
+}
+@media(max-width:840px){
+.scribble{position:absolute;bottom:-38px;left:0;margin:0;font-size:16px}
+.scribble-right{left:auto;right:0}.stick{font-size:8px;letter-spacing:1px;padding:7px}
+.eyebrow{margin-bottom:54px}.hero-main{padding:0}.available{font-size:8px;letter-spacing:1px}
+.hero{padding:65px 4% 80px;gap:35px 10px}.hero-title{font-size:16vw}
+.floats svg:first-child{width:24%;top:3%;left:2%}.floats svg:nth-child(2){width:12%;top:4%;left:83%}.floats svg:nth-child(3){display:none}
+.floats i:nth-of-type(n+5){display:none}
+.portrait-card,.mini-shot{padding:6px}.portrait-float{display:none}
+.hero figcaption{font-size:14px}.hero-right .media{aspect-ratio:4/5.45}
+.motion span{display:none}.motion{padding:3px}.nav-right{gap:5px}.nav-cta{width:auto}
+.hero .btn{font-size:9px;letter-spacing:1px;padding:9px;min-height:40px}
+.hero .actions{gap:6px}.hero .square{width:21px;height:21px}
+}
+@media(prefers-reduced-motion:reduce){html:not(.on) *{animation:none!important;transition:none!important}}
+@media(min-width:1101px){.scribble-left{left:-12px}.scribble-right{right:-12px}.stick-one{left:0}.stick-two{right:0}}
+@media(max-width:1100px){.hero{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-col{min-width:0}.hero .hero-right{height:auto}.hero-title-wrap{max-width:100%}}
+@media(max-width:560px){.hero-title{font-size:15vw}.hero .hero-note{font-size:18px}.hero .available{letter-spacing:.6px}.stick{font-size:7px;letter-spacing:.5px}.hero .scribble{font-size:13px}}
